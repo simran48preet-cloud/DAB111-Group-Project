@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}About | Bookstore Inventory{% endblock %}
+{% block content %}
+<h2>About This Project</h2>
+<p>This project is a simple bookstore inventory system. Python is used to prepare the data, SQLite stores the records, and Flask displays the information on a website.</p>
+<h3>Data source</h3>
+<p>The dataset contains fictional sample bookstore records created for this course project. It is included in the project folder as <code>bookstore_inventory.csv</code>. The sample data does not represent a real store.</p>
+<h3>Variable definitions</h3>
+<ul>
+    <li><strong>book_id:</strong> A unique number assigned to each book.</li>
+    <li><strong>title:</strong> The name of the book.</li>
+    <li><strong>author:</strong> The person who wrote the book.</li>
+    <li><strong>genre:</strong> The category or type of book.</li>
+    <li><strong>price:</strong> The book price in Canadian dollars.</li>
+    <li><strong>stock:</strong> The number of copies available.</li>
+    <li><strong>published_year:</strong> The year the book was first published.</li>
+</ul>
+<h3>How it works</h3>
+<p>The collection script creates the CSV file. The preparation script checks and converts the values. The database script creates the SQLite table and inserts the records. The Flask website reads the database and displays or searches the books.</p>
+{% endblock %}

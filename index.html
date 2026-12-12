@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Home | Bookstore Inventory{% endblock %}
+{% block content %}
+<section class="hero">
+    <h2>Welcome to the Bookstore Inventory Website</h2>
+    <p>This website stores book information in a SQLite database and lets users view and search the records.</p>
+    <a class="button" href="{{ url_for('data') }}">View book data</a>
+</section>
+<section class="stats">
+    <div class="stat-card"><h3>{{ total_books }}</h3><p>Records in database</p></div>
+    <div class="stat-card"><h3>{{ total_titles }}</h3><p>Different book titles</p></div>
+</section>
+{% endblock %}

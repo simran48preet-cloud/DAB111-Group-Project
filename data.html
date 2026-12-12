@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Book Data{% endblock %}
+{% block content %}
+<h2>Book Inventory Data</h2>
+<p>Choose a column and enter a value to search the database.</p>
+<form class="search-form" method="get" action="{{ url_for('data') }}">
+    <label for="column">Search by:</label>
+    <select name="column" id="column">
+        {% for value, label in [
+            ('book_id', 'Book ID'), ('title', 'Title'), ('author', 'Author'),
+            ('genre', 'Genre'), ('price', 'Price'), ('stock', 'Stock'),
+            ('published_year', 'Published year')
+        ] %}
+        <option value="{{ value }}" {% if column == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <input type="text" name="q" value="{{ search_term }}" placeholder="Enter search value">
+    <button type="submit">Search</button>
+    <a class="button secondary" href="{{ url_for('data') }}">Show all</a>
+</form>
+<p>{{ books|length }} record(s) found.</p>
+<div class="table-wrap">
+<table>
+    <thead><tr>
+        <th>ID</th><th>Title</th><th>Author</th><th>Genre</th>
+        <th>Price ($)</th><th>Stock</th><th>Published year</th>
+    </tr></thead>
+    <tbody>
+    {% for book in books %}
+        <tr>
+            <td>{{ book.book_id }}</td><td>{{ book.title }}</td>
+            <td>{{ book.author }}</td><td>{{ book.genre }}</td>
+            <td>{{ "%.2f"|format(book.price) }}</td><td>{{ book.stock }}</td>
+            <td>{{ book.published_year }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="7">No matching records were found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
